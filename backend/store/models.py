@@ -14,10 +14,10 @@ class User(AbstractBaseUser, PermissionsMixin):
         ("DELIVERY", "DELIVERY"),
     ]
 
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
+    first_name = models.CharField(max_length=100, blank=True, default="")
+    last_name = models.CharField(max_length=100, blank=True, default="")
     email = models.EmailField(unique=True)
-    mobile = models.CharField(max_length=15, unique=True)
+    mobile = models.CharField(max_length=15, unique=True, null=True, blank=True)
 
     role = models.CharField(
         max_length=20,
