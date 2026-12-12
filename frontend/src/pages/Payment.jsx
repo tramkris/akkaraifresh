@@ -144,7 +144,7 @@ function Payment() {
 
             <p>Scan the QR code to pay using your UPI app.</p>
             <p>
-              UPI ID: <strong>tramkris@okicici</strong>
+              UPI ID: <strong>ramkrist7-1@oksbi</strong>
             </p>
           </div>
         )}
