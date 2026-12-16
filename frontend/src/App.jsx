@@ -171,21 +171,30 @@ function App() {
           }}
         >
 
-          <Link
-            to="/"
+        <Link
+          to="/"
+          style={{
+            color: "white",
+            textDecoration: "none",
+            fontSize: "18px",
+            fontWeight: "bold",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px"
+          }}
+        >
+          <img
+            src="products/akkaraifresh-logo.png"
+            alt="AkkaraiFresh"
             style={{
-              color: "white",
-              textDecoration: "none",
-              fontSize: "18px",
-              fontWeight: "bold",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px"
+              width: "40px",
+              height: "40px",
+              borderRadius: "50%",
+              objectFit: "cover"
             }}
-          >
-            <span>🛒</span>
-            <span>AkkaraiFresh</span>
-          </Link>
+          />
+          <span>AkkaraiFresh</span>
+        </Link>
 
           <div
             style={{
