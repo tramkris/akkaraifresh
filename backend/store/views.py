@@ -267,7 +267,7 @@ class CreateOrderAPIView(APIView):
             return Response(
                 {
                     "error":
-                    "Currently delivery is available only in 600119."
+                    "Currently delivery is available only in (Sholinganallur) 600119."
                 },
                 status=400
             )
@@ -1162,7 +1162,7 @@ class AddressListCreateAPIView(
             return Response(
                 {
                     "error":
-                    "Currently we deliver only to 600119."
+                    "Currently we deliver only to (Sholinganallur) 600119."
                 },
                 status=400
             )

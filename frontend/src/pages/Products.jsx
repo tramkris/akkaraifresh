@@ -177,7 +177,7 @@ function Products() {
           fontWeight: "bold",
         }}
       >
-        📍 Serving Only Pincode 600119 | 🚚 Delivery 7:00 AM - 9:00 AM | 📦 Order Before 9:00 PM
+        📍 Serving Only Pincode (Sholinganallur) 600119 | 🚚 Delivery 7:00 AM - 9:00 AM | 📦 Order Before 9:00 PM
       </div>
 
       {/* Products heading */}
@@ -220,7 +220,7 @@ function Products() {
       />
 
       <a
-        href="https://wa.me/919840244482"
+        href="https://wa.me/919677184209"
         target="_blank"
         rel="noreferrer"
         style={{
@@ -236,7 +236,7 @@ function Products() {
           fontSize: "15px"
         }}
       >
-        📞 Need help with your order? Chat with AkkaraiFresh on WhatsApp: 9840244582
+        📞 Need help with your order? Chat with AkkaraiFresh on WhatsApp: 9677184209
       </a>
 
       {/* Product grid */}

@@ -478,7 +478,7 @@ function App() {
               </p>
 
               <p>
-                📍 Service Area: Pincode 600119
+                📍 Service Area: Pincode (Sholinganallur) 600119
               </p>
 
               <p>
@@ -491,7 +491,7 @@ function App() {
 
               <p>
                 <a
-                  href="https://wa.me/919840244482"
+                  href="https://wa.me/919677184209"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
@@ -504,7 +504,7 @@ function App() {
                   }}
                 >
                   <FaWhatsapp size={20} />
-                  WhatsApp: 9840244482
+                  WhatsApp: 9677184209
                 </a>
               </p>
 
@@ -531,7 +531,7 @@ function App() {
 
       <p>
         <a
-          href="https://wa.me/919840244482"
+          href="https://wa.me/919677184209"
           target="_blank"
           rel="noopener noreferrer"
           style={{

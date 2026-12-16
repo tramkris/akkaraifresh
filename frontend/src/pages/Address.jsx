@@ -141,7 +141,7 @@ function Address() {
     ) {
 
       alert(
-        "Sorry, delivery is currently available only for Pincode 600119."
+        "Sorry, delivery is currently available only for Pincode (Sholinganallur) 600119."
       );
 
       return;
@@ -281,7 +281,7 @@ function Address() {
         }}
       >
         📍 Currently delivering only to
-        Pincode<strong> 600119</strong>.
+        Pincode (Sholinganallur) <strong> 600119</strong>.
       </div>
 
       <button
