@@ -28,7 +28,14 @@ import Checkout from "./pages/Checkout";
 import Payment from "./pages/Payment";
 import Delivery from "./pages/Delivery";
 
-import { FaWhatsapp } from "react-icons/fa";
+import {
+  FaWhatsapp,
+  FaInstagram,
+  FaFacebook,
+  FaYoutube
+} from "react-icons/fa";
+
+import "./Footer.css";
 
 function App() {
 
@@ -171,30 +178,30 @@ function App() {
           }}
         >
 
-        <Link
-          to="/"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            fontSize: "18px",
-            fontWeight: "bold",
-            display: "flex",
-            alignItems: "center",
-            gap: "8px"
-          }}
-        >
-          <img
-            src="products/akkaraifresh-logo.png"
-            alt="AkkaraiFresh"
+          <Link
+            to="/"
             style={{
-              width: "40px",
-              height: "40px",
-              borderRadius: "50%",
-              objectFit: "cover"
+              color: "white",
+              textDecoration: "none",
+              fontSize: "18px",
+              fontWeight: "bold",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px"
             }}
-          />
-          <span>AkkaraiFresh</span>
-        </Link>
+          >
+            <img
+              src="products/akkaraifresh-logo.png"
+              alt="AkkaraiFresh"
+              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "50%",
+                objectFit: "cover"
+              }}
+            />
+            <span>AkkaraiFresh</span>
+          </Link>
 
           <div
             style={{
@@ -417,132 +424,204 @@ function App() {
 
       {/* Footer */}
 
-      <footer
-        style={{
-          backgroundColor: "#f1f8e9",
-          marginTop: "50px",
-          padding: "30px 0",
-          borderTop: "2px solid #5E9400",
-        }}
-      >
+      <footer className="af-footer">
 
-        <div
-          style={{
-            fontSize: "14px",
-            width: "85%",
-            maxWidth: "1280px",
-            margin: "0 auto",
-            display: "flex",
-            justifyContent: "space-between",
-            flexWrap: "wrap"
-          }}
-        >
+        <div className="af-footer-container">
+
+          {/* Column 1 - About */}
 
           <div>
 
-            <h3>AkkaraiFresh</h3>
+            <h3>AkkaraiFresh 🌿</h3>
 
             <p>
               Fresh Fruit Cups & Healthy Salads
             </p>
 
+            <p>
+              Freshly prepared with care.
+            </p>
+
+            <p>
+              📍 Sholinganallur, Chennai
+            </p>
+
           </div>
+
+
+          {/* Column 2 - Quick Links */}
 
           <div>
 
             <h4>Quick Links</h4>
 
-            <p>
+            <div className="af-footer-links">
+
               <Link to="/">
                 Home
               </Link>
-            </p>
 
-            <p>
               <Link to="/cart">
                 Cart
               </Link>
-            </p>
 
-            <p>
               <Link to="/orders">
-                Orders
+                My Orders
               </Link>
-            </p>
-
-          </div>
-
-          <div>
-
-            <h4>Support</h4>
-
-            <p>FAQs</p>
-
-            <div>
-
-              <h4>Contact</h4>
-
-              <p>
-                📧 akkaraifresh@gmail.com
-              </p>
-
-              <p>
-                📍 Service Area: Pincode (Sholinganallur) 600119
-              </p>
-
-              <p>
-                ⏰ Daily Delivery Slot: 7:00 AM - 9:00 AM
-              </p>         
-
-              <p>
-                📦 Order before 9:00 PM for next-day morning delivery
-              </p>    
-
-              <p>
-                <a
-                  href="https://wa.me/919677184209"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    textDecoration: "none",
-                    color: "#25D366",
-                    fontWeight: "bold",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "5px",
-                  }}
-                >
-                  <FaWhatsapp size={20} />
-                  WhatsApp: 9677184209
-                </a>
-              </p>
 
             </div>
 
           </div>
 
+          {/* Column 3 - Customer Support */}
+          <div className="af-footer-support">
+
+            <h4>Customer Support</h4>
+
+            <div className="af-footer-links">
+
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=akkaraifresh@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📧 Email Support
+              </a>
+
+              <a
+                href="https://wa.me/919677184209"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                💬 WhatsApp Support
+              </a>
+
+            </div>
+
+            <h4 style={{ marginTop: "25px" }}>
+              Follow Us
+            </h4>
+
+            <div className="af-social-icons">
+
+              <a
+                href="https://www.instagram.com/akkaraifresh/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                style={{ color: "#E1306C" }}
+              >
+                <FaInstagram size={24} />
+              </a>
+
+              <a
+                href="https://www.facebook.com/profile.php?id=61597043352525"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                style={{ color: "#1877F2" }}
+              >
+                <FaFacebook size={24} />
+              </a>
+
+              <a
+                href="https://www.youtube.com/@AkkaraiFresh"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                style={{ color: "#FF0000" }}
+              >
+                <FaYoutube size={24} />
+              </a>
+
+            </div>
+
+          </div>
+
+
+          {/* Column 4 - Delivery & Contact */}
+
+          <div className="af-footer-contact">
+
+            <h4>Delivery & Contact</h4>
+
+            <p>
+              <span>📍</span>
+              <span>
+                <strong>Service Area:</strong>
+                <br />
+                Sholinganallur - 600119
+              </span>
+            </p>
+
+            <p>
+              <span>🚚</span>
+              <span>
+                <strong>Daily Delivery:</strong>
+                <br />
+                7:00 AM - 9:00 AM
+              </span>
+            </p>
+
+            <p>
+              <span>📦</span>
+              <span>
+                <strong>Order Cutoff:</strong>
+                <br />
+                Order before 9:00 PM for
+                next-day morning delivery
+              </span>
+            </p>
+
+            <p>
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=akkaraifresh@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📧 Email Support
+              </a>
+            </p>
+
+            <p>
+              <a
+                href="https://wa.me/919677184209"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="af-whatsapp-link"
+              >
+                <FaWhatsapp size={20} />
+                9677184209
+              </a>
+            </p>
+
+          </div>
+
         </div>
 
-        <div
-          style={{
-            textAlign: "center",
-            marginTop: "20px",
-            paddingTop: "15px",
-            borderTop: "1px solid #d0d0d0",
-            color: "#555",
-            fontSize: "13px",
-          }}
-        >
-          © 2026 AkkaraiFresh. All Rights Reserved.
-      </div>
+
+        {/* Copyright */}
+
+        <div className="af-footer-bottom">
+
+          © 2026 AkkaraiFresh.
+          All Rights Reserved.
+
+          <br />
+
+          Freshness Delivered with Care 🌿
+
+        </div>
 
       </footer>
 
       <p>
+        {/* Floating WhatsApp Button */}
         <a
           href="https://wa.me/919677184209"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Chat with AkkaraiFresh on WhatsApp"
           style={{
             position: "fixed",
             bottom: "20px",
@@ -557,7 +636,7 @@ function App() {
             alignItems: "center",
             textDecoration: "none",
             zIndex: 1000,
-            boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+            boxShadow: "0 4px 10px rgba(0,0,0,0.3)"
           }}
         >
           <FaWhatsapp size={38} />
