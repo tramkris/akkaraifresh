@@ -15,6 +15,57 @@ function Products() {
     loadCart();
   }, []);
 
+  // Inject ItemList / Product schema for SEO once products are loaded
+  useEffect(() => {
+    if (!products.length) return;
+
+    const scriptId = "akkaraifresh-products-jsonld";
+    let script = document.getElementById(scriptId);
+    if (!script) {
+      script = document.createElement("script");
+      script.id = scriptId;
+      script.type = "application/ld+json";
+      document.head.appendChild(script);
+    }
+
+    const itemListSchema = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "AkkaraiFresh Cut Fruits & Salads - Sholinganallur",
+      itemListElement: products.slice(0, 20).map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Product",
+          name: product.name,
+          image: product.image_url || "https://www.akkaraifresh.in/products/no-image.png",
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            price: product.price,
+            availability:
+              product.stock_quantity > 0
+                ? "https://schema.org/InStock"
+                : "https://schema.org/OutOfStock",
+            areaServed: {
+              "@type": "PostalAddress",
+              addressLocality: "Sholinganallur",
+              postalCode: "600119",
+              addressCountry: "IN",
+            },
+          },
+        },
+      })),
+    };
+
+    script.textContent = JSON.stringify(itemListSchema);
+
+    return () => {
+      const existing = document.getElementById(scriptId);
+      if (existing) existing.remove();
+    };
+  }, [products]);
+
   // Load all products
   const loadProducts = async () => {
     try {
@@ -31,7 +82,6 @@ function Products() {
         setTimeout(loadProducts, 3000);
         return;
       }
-
     } finally {
       setLoading(false);
     }
@@ -156,7 +206,7 @@ function Products() {
       >
         <img
           src="/banners/home-banner.png"
-          alt="AkkaraiFresh Banner"
+          alt="AkkaraiFresh Fresh Cut Fruits & Salads Banner - Sholinganallur"
           style={{
             width: "100%",
             display: "block",
@@ -180,10 +230,10 @@ function Products() {
         📍 Serving Only Pincode (Sholinganallur) 600119 | 🚚 Delivery 7:00 AM - 9:00 AM | 📦 Order Before 9:00 PM
       </div>
 
-      {/* Products heading */}
-      <h2 style={{ color: "#5E9400" }}>
-        🥗 Fresh Fruit Cups & Healthy Salads
-      </h2>
+      {/* Main SEO heading */}
+      <h1 style={{ color: "#5E9400", fontSize: "1.8rem", marginBottom: "8px" }}>
+        🥗 Fresh Cut Fruits & Healthy Salads in Sholinganallur
+      </h1>
 
       <p
         style={{
@@ -200,7 +250,7 @@ function Products() {
           marginBottom: "20px",
         }}
       >
-        Freshly prepared daily with quality ingredients.
+        Buy fresh cut fruit cups, salads, and coconut slices online in Sholinganallur (600119).
       </p>
 
       {/* Search */}
@@ -248,27 +298,27 @@ function Products() {
         }}
       >
         {filteredProducts.map((product) => (
-        <div
-          key={product.id}
-          style={{
-            border: "1px solid #e5e5e5",
-            borderRadius: "10px",
-            padding: "15px",
-            backgroundColor: "#fff",
-            boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
-            transition: "all 0.2s ease",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "translateY(-4px)";
-            e.currentTarget.style.boxShadow =
-              "0 8px 16px rgba(0,0,0,0.15)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "translateY(0)";
-            e.currentTarget.style.boxShadow =
-              "0 2px 4px rgba(0,0,0,0.08)";
-          }}
-        >
+          <div
+            key={product.id}
+            style={{
+              border: "1px solid #e5e5e5",
+              borderRadius: "10px",
+              padding: "15px",
+              backgroundColor: "#fff",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
+              transition: "all 0.2s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = "translateY(-4px)";
+              e.currentTarget.style.boxShadow =
+                "0 8px 16px rgba(0,0,0,0.15)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow =
+                "0 2px 4px rgba(0,0,0,0.08)";
+            }}
+          >
             {/* Product image */}
             <div
               style={{
@@ -280,13 +330,12 @@ function Products() {
                 position: "relative",
               }}
             >
-
               <img
                 src={
                   product.image_url ||
                   "/products/no-image.png"
                 }
-                alt={product.name || "Product"}
+                alt={`${product.name || "Product"} - Fresh Cut Fruits Sholinganallur AkkaraiFresh`}
                 style={{
                   width: "100%",
                   height: "100%",
@@ -299,51 +348,48 @@ function Products() {
               />
 
               {product.is_bestseller && (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "8px",
-                  left: "8px",
-                  backgroundColor: "#ff9800",
-                  color: "#fff",
-                  padding: "6px 12px",
-                  borderRadius: "8px",
-                  boxShadow: "0 2px 5px rgba(0,0,0,0.2)",
-                  fontSize: "12px",
-                  fontWeight: "bold",
-                }}
-              >
-                ⭐ Bestseller
-              </div>
-            )}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "8px",
+                    left: "8px",
+                    backgroundColor: "#ff9800",
+                    color: "#fff",
+                    padding: "6px 12px",
+                    borderRadius: "8px",
+                    boxShadow: "0 2px 5px rgba(0,0,0,0.2)",
+                    fontSize: "12px",
+                    fontWeight: "bold",
+                  }}
+                >
+                  ⭐ Bestseller
+                </div>
+              )}
             </div>
 
-              <h3>{product.name}</h3>
+            <h2>{product.name}</h2>
 
-              
+            <p
+              style={{
+                color: "#2e7d32",
+                fontSize: "13px",
+                fontWeight: "bold",
+                margin: "4px 0",
+              }}
+            >
+              🌿 Freshly Cut Today
+            </p>
 
-              <p
-                style={{
-                  color: "#2e7d32",
-                  fontSize: "13px",
-                  fontWeight: "bold",
-                  margin: "4px 0",
-                }}
-              >
-                🌿 Freshly Cut Today
-              </p>
-
-              <p
-                style={{
-                  color: "#444",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  margin: "4px 0",
-                }}
-              >
-                ⚖️ Net Weight: {product.weight || "250 g"}
-              </p>
-
+            <p
+              style={{
+                color: "#444",
+                fontSize: "13px",
+                fontWeight: "600",
+                margin: "4px 0",
+              }}
+            >
+              ⚖️ Net Weight: {product.weight || "250 g"}
+            </p>
 
             {/* Price */}
             <h3 style={{ color: "#5E9400" }}>
@@ -361,9 +407,9 @@ function Products() {
                 marginBottom: "15px",
               }}
             >
-            {product.stock_quantity > 0
-              ? "✅ Available"
-              : "❌ Fresh Batch Sold Out"}
+              {product.stock_quantity > 0
+                ? "✅ Available"
+                : "❌ Fresh Batch Sold Out"}
             </p>
 
             {/* Cart controls */}
